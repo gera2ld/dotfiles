@@ -1,0 +1,47 @@
+{
+  "deno.documentPreloadLimit": 0,
+  "git.addGBlameToVirtualText": true,
+  "git.splitWindowCommand": "rightbelow vs",
+  "list.normalMappings": {
+    "t": "action:tabe",
+    "v": "action:vsplit",
+    "s": "action:split"
+  },
+  "list.insertMappings": {
+    "<C-t>": "action:tabe",
+    "<C-v>": "action:vsplit",
+    "<C-s>": "action:split",
+    "<C-w>": "command:wincmd k"
+  },
+  "pairs.disableLanguages": ["svelte"],
+  "powershell.powerShellExePath": "pwsh",
+  "python.formatting.provider": "yapf",
+  "snippets.extends": {
+    "javascriptreact": ["javascript"]
+  },
+  "languageserver": {
+    "ocaml-lsp": {
+      "command": "opam",
+      "args": ["config", "exec", "--", "ocamllsp"],
+      "filetypes": ["ocaml", "reason"]
+    },
+    "svelte": {
+      "command": "svelteserver",
+      "args": ["--stdio"],
+      "rootPatterns": ["package.json", ".git", ".editorconfig"],
+      "filetypes": ["svelte"]
+    }
+  },
+  "svelte.enable-ts-plugin": true,
+  "svelte.plugin.svelte.format.config.singleQuote": true,
+  "prettier.singleQuote": true,
+  "prettier.trailingComma": "all",
+  "snippets.ultisnips.pythonPrompt": false,
+  "go.goplsOptions": {
+    "staticcheck": true
+  },
+  "hover.floatConfig": {
+    "border": true
+  },
+  "Lua.diagnostics.globals": ["vim"]
+}
