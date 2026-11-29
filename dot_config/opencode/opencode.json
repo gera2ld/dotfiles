@@ -6,6 +6,7 @@
   "mcp": {
     "servers": {
       "silverbullet": {
+        "disabled": true,
         "type": "local",
         "command": ["npx", "-y", "sb-mcp"],
         "environment": {
@@ -38,15 +39,8 @@
             "output": 65536
           }
         },
-        "xiaomi/mimo-v2.6-pro": {
-          "name": "Mimo V2.6 Pro",
-          "limit": {
-            "context": 200000,
-            "output": 65536
-          }
-        },
-        "tencent/hy3": {
-          "name": "Tencent Hy3",
+        "tencent/hy4-flash": {
+          "name": "Tencent Hy4 Flash",
           "limit": {
             "context": 200000,
             "output": 65536
@@ -59,18 +53,6 @@
             "output": 65536
           }
         }
-      }
-    },
-    "ollama": {
-      "name": "Ollama",
-      "package": "@opencode/ai/providers/openai-compatible",
-      "settings": {
-        "baseURL": "http://localhost:11434/v1"
-      },
-      "models": {
-        "qwen3.5:4b": { "name": "Qwen 3.5 4B" },
-        "qwen3.5:9b": { "name": "Qwen 3.5 9B" },
-        "gemma4:latest": { "name": "Gemma 4" }
       }
     }
   }
