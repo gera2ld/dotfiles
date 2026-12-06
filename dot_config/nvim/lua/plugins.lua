@@ -161,7 +161,6 @@ return {
   },
   {
     'NvChad/nvim-colorizer.lua',
-    ft = { 'css', 'javascript', 'vim', 'html', 'lua' },
     opts = {},
   },
   {
@@ -222,7 +221,6 @@ return {
   {
     "folke/flash.nvim",
     event = "VeryLazy",
-    ---@type Flash.Config
     opts = {},
     -- stylua: ignore
     keys = {
@@ -248,17 +246,7 @@ return {
   {
     "sontungexpt/url-open",
     event = "VeryLazy",
-    cmd = "URLOpenUnderCursor",
-    config = function()
-      local status_ok, url_open = pcall(require, "url-open")
-      if not status_ok then
-        return
-      end
-      url_open.setup({
-        deep_pattern = true,
-      })
-      vim.keymap.set("n", "gx", "<cmd>URLOpenUnderCursor<cr>", { silent = true, noremap = true })
-    end,
+    opts = {},
   },
   {
     "nvim-mini/mini.nvim",
@@ -345,44 +333,6 @@ return {
     dependencies = {
       "tpope/vim-fugitive",
     },
-  },
-  {
-    "olimorris/codecompanion.nvim",
-    opts = {
-      adapters = {
-        http = {
-          llm_proxy = function()
-            return require("codecompanion.adapters").extend("openai_compatible", {
-              env = {
-                url = "LLM_API_BASE_URL",
-                api_key = "LLM_API_KEY",
-                chat_url = "/v1/chat/completions",
-              },
-              schema = {
-                model = {
-                  default = os.getenv("LLM_DEFAULT_MODEL")
-                },
-              },
-            })
-          end,
-        },
-      },
-      interactions = {
-        chat = {
-          adapter = "llm_proxy",
-        },
-        inline = {
-          adapter = "llm_proxy",
-        },
-        cmd = {
-          adapter = "llm_proxy",
-        },
-      },
-    },
-    dependencies = {
-      "nvim-lua/plenary.nvim",
-    },
-    event = 'VeryLazy',
   },
   {
     "romus204/tree-sitter-manager.nvim",
