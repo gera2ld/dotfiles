@@ -7,11 +7,11 @@
     "servers": {
       "plinth": {
         "type": "remote",
-        "url": "{env:PLINTH_URL}/mcp"
+        "url": "{env:PLINTH_MCP_URL}"
       },
       "silverbullet": {
         "type": "remote",
-        "url": "{env:SB_URL}/.mcp"
+        "url": "{env:SB_MCP_URL}"
       }
     }
   },
