@@ -1,0 +1,44 @@
+{{- /* Prism models are fetched from /v1/models at apply time; re-run `chezmoi apply` to refresh them. */ -}}
+{{- $defaultContext := 200000 -}}
+{{- $defaultOutput := 65536 -}}
+
+{{- $config := `{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "pw *", "effect": "ask" }
+  ],
+  "mcp": {
+    "servers": {
+      "plinth": { "type": "remote", "url": "{env:PLINTH_MCP_URL}" },
+      "silverbullet": { "type": "remote", "url": "{env:SB_MCP_URL}" }
+    }
+  }
+}` | fromJson -}}
+
+{{- $baseURL := output "sh" "-c" "pw get ai/prism LLM_BASE_URL 2>/dev/null || true" | trim -}}
+{{- $apiKey := output "sh" "-c" "pw get ai/prism LLM_API_KEY 2>/dev/null || true" | trim -}}
+
+{{- if and $baseURL $apiKey -}}
+{{- /* The key is piped to curl on stdin so it never shows up in a process's argv. */ -}}
+{{- $resp := output "sh" "-c" `
+k=$(pw get ai/prism LLM_API_KEY 2>/dev/null) &&
+u=$(pw get ai/prism LLM_BASE_URL 2>/dev/null) &&
+printf 'Authorization: Bearer %s\n' "$k" | curl -fsS --max-time 10 -H @- "$u/v1/models" ||
+echo '{"data":[]}'
+` | fromJson -}}
+{{- $models := dict -}}
+{{- range $m := $resp.data -}}
+{{-   $_ := set $models $m.id (dict
+        "name" (dig "name" $m.id $m)
+        "limit" (dict
+          "context" (dig "context_length" $defaultContext $m)
+          "output" (dig "top_provider" "max_completion_tokens" $defaultOutput $m))) -}}
+{{- end -}}
+{{- $_ := set $config "providers" (dict "prism" (dict
+      "name" "Prism"
+      "package" "@opencode/ai/providers/openai-compatible"
+      "settings" (dict "baseURL" (printf "%s/v1" $baseURL) "apiKey" $apiKey)
+      "models" $models)) -}}
+{{- end -}}
+
+{{- toPrettyJson "  " $config }}
