@@ -63,7 +63,7 @@ alias tmux='tmux -2'
 # }}}
 
 # FZF {{{
-export FZF_DEFAULT_COMMAND="rg --files --hidden --follow -g \"!.git\""
+export FZF_DEFAULT_COMMAND="rg --files --hidden --follow -g '!.git'"
 export FZF_CTRL_R_OPTS="--preview 'echo {}' --preview-window down:3:hidden:wrap --bind '?:toggle-preview'"
 export FZF_CTRL_T_OPTS="--info=inline --preview='bat -r :100 {}'"
 [ -n "$__SHELL" ] && eval "$(fzf --$__SHELL)"
