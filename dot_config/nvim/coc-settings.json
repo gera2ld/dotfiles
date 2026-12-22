@@ -54,6 +54,7 @@
     "https://raw.githubusercontent.com": true,
     "https://cairnsecurity.com": true,
     "https://openpresentation.org": true,
-    "https://spec.openapis.org": true
+    "https://spec.openapis.org": true,
+    "https://solid-ui.com": true
   }
 }
