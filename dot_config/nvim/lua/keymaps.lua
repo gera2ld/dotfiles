@@ -35,21 +35,13 @@ vim.keymap.set('n', '<leader>gd', function ()
 end, silent)
 
 function _G.lint_and_format()
-  local function finalize()
-    require('conform').format()
-    vim.cmd('write')
+  if #vim.lsp.get_clients({ bufnr = 0 }) > 0 then
+    local lsp_options = require('lsp_options')
+    lsp_options.apply_source_action('source.fixAll.eslint')
+    lsp_options.apply_source_action('source.organizeImports')
   end
-
-  if vim.fn.exists('*CocActionAsync') ~= 1 then
-    finalize()
-    return
-  end
-
-  vim.fn.CocActionAsync('runCommand', 'eslint.executeAutofix', function()
-    vim.fn.CocActionAsync('runCommand', 'editor.action.organizeImport', function()
-      finalize()
-    end)
-  end)
+  require('conform').format()
+  vim.cmd('write')
 end
 
 vim.keymap.set('n', '<leader>ss', '<cmd>lua _G.lint_and_format()<cr>')
