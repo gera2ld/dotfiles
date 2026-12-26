@@ -21,10 +21,10 @@ autocmd("QuickFixCmdPost", {
   command = 'lwindow',
 })
 
-vim.keymap.set('n', '<leader>ff', '<cmd>lua FzfLua.files()<cr>', silent)
-vim.keymap.set('n', '<leader>fg', '<cmd>lua FzfLua.git_files()<cr>', silent)
-vim.keymap.set('n', '<leader>fs', '<cmd>lua FzfLua.live_grep()<cr>', silent)
-vim.keymap.set('n', '<leader>*', "<cmd>lua FzfLua.grep_cword()<cr>", silent)
+vim.keymap.set('n', '<leader>ff', '<cmd>FzfLua files<cr>', silent)
+vim.keymap.set('n', '<leader>fg', '<cmd>FzfLua git_files<cr>', silent)
+vim.keymap.set('n', '<leader>fs', '<cmd>FzfLua live_grep<cr>', silent)
+vim.keymap.set('n', '<leader>*', "<cmd>FzfLua grep_cword<cr>", silent)
 
 vim.keymap.set('n', '<leader>gg', '<cmd>Flog<cr>', silent)
 vim.keymap.set('n', '<leader>ga', '<cmd>Flog -all<cr>', silent)
