@@ -28,7 +28,6 @@ vim.keymap.set('n', '<leader>*', "<cmd>FzfLua grep_cword<cr>", silent)
 
 vim.keymap.set('n', '<leader>gg', '<cmd>Flog<cr>', silent)
 vim.keymap.set('n', '<leader>ga', '<cmd>Flog -all<cr>', silent)
-vim.keymap.set('n', '<leader>gs', '<cmd>Neogit<cr>', silent)
 vim.keymap.set('n', '<leader>gd', function ()
   local hash = vim.fn.expand('<cword>')
   vim.cmd('DiffviewOpen ' .. hash .. '^!')
