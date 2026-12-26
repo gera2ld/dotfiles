@@ -22,6 +22,9 @@ return {
   {
     'lewis6991/gitsigns.nvim',
     dependencies = 'nvim-lua/plenary.nvim',
+    opts = {
+      current_line_blame = true,
+    },
     event = { 'BufReadPre', 'BufNewFile' },
   },
   {
@@ -87,39 +90,53 @@ return {
   --   end,
   -- },
   {
-    "neoclide/coc.nvim",
-    branch = "release",
+    'mason-org/mason-lspconfig.nvim',
+    dependencies = {
+      { 'mason-org/mason.nvim', opts = {} },
+      'neovim/nvim-lspconfig',
+      'b0o/SchemaStore.nvim',
+      'saghen/blink.cmp',
+    },
     config = function()
-      vim.g.coc_global_extensions = {
-        '@yaegassy/coc-astro',
-        '@yaegassy/coc-marksman',
-        '@yaegassy/coc-volar', -- deprecate 'coc-vetur'
-        'coc-css',
-        'coc-deno',
-        'coc-emmet',
-        'coc-eslint',
-        'coc-format-json',
-        'coc-git',
-        'coc-go',
-        'coc-highlight',
-        'coc-html',
-        'coc-json',
-        'coc-lists',
-        'coc-lua',
-        -- 'coc-oxc', -- deprecated in favor of conform.nvim
-        'coc-pairs',
-        -- 'coc-powershell', -- too large, > 300MB
-        'coc-pyright',
-        -- 'coc-reveal',
-        -- 'coc-rls',
-        'coc-snippets',
-        'coc-tsserver',
-        'coc-yank',
-        -- 'coc-zls',
+      local lsp_options = require 'lsp_options'
+      lsp_options.setup()
+      lsp_options.configure_servers()
+      require('mason-lspconfig').setup {
+        ensure_installed = lsp_options.servers,
+        automatic_enable = lsp_options.servers,
       }
-      require 'coc_options'
     end,
     lazy = false,
+    enabled = is_private,
+  },
+  {
+    'saghen/blink.cmp',
+    version = '1.*', -- v2 is still in development
+    opts = {
+      keymap = {
+        preset = 'none',
+        ['<Tab>'] = {
+          'select_next',
+          function(cmp)
+            local col = vim.fn.col('.') - 1
+            if col > 0 and not vim.fn.getline('.'):sub(col, col):match('%s') then
+              return cmp.show()
+            end
+          end,
+          'fallback',
+        },
+        ['<S-Tab>'] = { 'select_prev', 'fallback' },
+        ['<CR>'] = { 'accept', 'fallback' },
+        ['<C-j>'] = { 'snippet_forward', 'fallback' },
+        ['<C-k>'] = { 'snippet_backward', 'fallback' },
+        ['<C-e>'] = { 'cancel', 'fallback' },
+        ['<C-f>'] = { 'scroll_documentation_down', 'fallback' },
+        ['<C-b>'] = { 'scroll_documentation_up', 'fallback' },
+      },
+      completion = { documentation = { auto_show = true } },
+      signature = { enabled = true },
+      cmdline = { enabled = false },
+    },
     enabled = is_private,
   },
   {
@@ -133,6 +150,7 @@ return {
         svelte = { "oxfmt", "prettier", stop_after_first = true },
         vue = { "oxfmt", "prettier", stop_after_first = true },
         go = { "gofmt", stop_after_first = true },
+        python = { "ruff_format" },
       },
       -- format_on_save = {
       --   timeout_ms = 500,
@@ -265,6 +283,13 @@ return {
       }
       require('mini.move').setup {}
       require('mini.splitjoin').setup { mappings = { toggle = 'gJ' } }
+      if is_private then
+        vim.api.nvim_create_autocmd('FileType', {
+          pattern = 'svelte',
+          callback = function(event) vim.b[event.buf].minipairs_disable = true end,
+        })
+        require('mini.pairs').setup {}
+      end
     end,
   },
   {
