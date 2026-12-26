@@ -55,6 +55,7 @@
     "https://cairnsecurity.com": true,
     "https://openpresentation.org": true,
     "https://spec.openapis.org": true,
-    "https://solid-ui.com": true
+    "https://solid-ui.com": true,
+    "https://next.shadcn.com": true
   }
 }
