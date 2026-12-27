@@ -1,0 +1,3 @@
+# Shared by all machines
+common = File.expand_path("~/.homebrew/common.Brewfile")
+instance_eval(File.read(common), common)
