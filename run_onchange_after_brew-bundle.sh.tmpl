@@ -1,0 +1,18 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# Runs again when either file changes:
+# Brewfile: {{ include "private_dot_homebrew/Brewfile" | sha256sum }}
+# common.Brewfile: {{ include "private_dot_homebrew/common.Brewfile" | sha256sum }}
+
+set -euo pipefail
+
+# Homebrew may not be on PATH yet on a new machine
+export PATH="$PATH:/opt/homebrew/bin:/usr/local/bin"
+
+if ! command -v brew >/dev/null; then
+  echo "Homebrew not found. Install it from https://brew.sh, then run chezmoi apply again." >&2
+  exit 1
+fi
+
+brew bundle install --global --no-upgrade
+{{ end -}}
