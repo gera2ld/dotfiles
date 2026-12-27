@@ -1,7 +1,8 @@
 *.md
 
-{{- if ne .chezmoi.hostname "m9" }}
-{{- end}}
+{{- if ne .chezmoi.os "darwin" }}
+.homebrew
+{{- end }}
 
 {{- if eq .type "other" }}
 {{- end }}
