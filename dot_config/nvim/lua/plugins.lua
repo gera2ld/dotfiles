@@ -348,13 +348,13 @@ return {
   },
   {
     "romus204/tree-sitter-manager.nvim",
-    dependencies = {}, -- tree-sitter CLI must be installed system-wide
     opts = {
       ensure_installed = {
         "bash", "css", "gitignore", "html", "javascript", "tsx", "svelte", "vue",
       },
     },
     event = 'VeryLazy',
-    enabled = is_private,
+    -- parsers are built with the tree-sitter CLI
+    enabled = vim.fn.executable('tree-sitter') == 1,
   },
 }
