@@ -1,3 +1,8 @@
+{{- /* Fall back to settings that old git versions accept, e.g. 2.34 on Ubuntu 22.04 */ -}}
+{{- $git := "0.0.0" -}}
+{{- if lookPath "git" -}}
+{{-   $git = output "git" "--version" | regexFind `\d+\.\d+(\.\d+)?` | default "0.0.0" -}}
+{{- end -}}
 [user]
 	name = Gerald
 	email = code@gera2ld.space
@@ -16,7 +21,7 @@
 	features = side-by-side line-numbers decorations
 
 [merge]
-	conflictStyle = zdiff3
+	conflictStyle = {{ if semverCompare ">=2.35.0" $git }}zdiff3{{ else }}diff3{{ end }}
 
 [delta "decorations"]
 	commit-decoration-style = bold yellow box ul
@@ -24,5 +29,8 @@
 	file-decoration-style = none
 	hunk-header-decoration-style = yellow box
 
+{{- if semverCompare ">=2.37.0" $git }}
+
 [branch]
 	autoSetupMerge = simple
+{{- end }}
