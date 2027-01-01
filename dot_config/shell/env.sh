@@ -57,6 +57,12 @@ export GOBIN=$GOPATH/bin
 __add_path "$GOBIN"
 # }}}
 
+# pw {{{
+export PW_DATA_DIR=~/Projects/pw-data
+# Needs contrib/<macos|linux>/setup.sh from the pw repo
+export PW_DECRYPT_CMD="sudo -u _secrets /var/db/pw-secrets/secret-decrypt"
+# }}}
+
 # tmux {{{
 export TMUX_PLUGIN_MANAGER_PATH=$HOME/.tmux/plugins
 alias tmux='tmux -2'
